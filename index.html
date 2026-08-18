@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sârbu Alexandru — Carte de Vizită Digitală</title>
+<meta name="theme-color" content="#0F0F11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F11;
+    --bg-elev:#151518;
+    --card:#1A1A1F;
+    --card-hover:#1F1F25;
+    --border:#2A2A30;
+    --text:#F5F4F0;
+    --text-muted:#96969F;
+    --gold:#D9AE6C;
+    --gold-2:#F3D28E;
+    --blue:#4C8DFF;
+    --blue-2:#82B4FF;
+    --radius:20px;
+    --maxw:480px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      radial-gradient(ellipse 600px 400px at 50% -10%, rgba(217,174,108,0.10), transparent 60%),
+      radial-gradient(ellipse 500px 400px at 100% 30%, rgba(76,141,255,0.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Manrope',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .page{width:100%;max-width:var(--maxw);min-height:100vh;padding:0 22px 40px;position:relative;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:56px 0 28px;text-align:center;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Manrope';font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--text-muted);
+    padding:6px 14px;border:1px solid var(--border);border-radius:999px;
+    background:var(--bg-elev);
+    animation:fadeIn .8s ease both;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 8px var(--gold-2);animation:pulse 2.2s ease-in-out infinite;}
+
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes rotate{to{transform:rotate(360deg);}}
+
+  .avatar-wrap{
+    position:relative;width:132px;height:132px;margin:34px auto 30px;
+    animation:fadeIn 1s ease .1s both;
+  }
+  .avatar-ring{
+    position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg, var(--gold) 0deg, var(--blue) 140deg, var(--gold-2) 250deg, var(--gold) 360deg);
+    animation:rotate 8s linear infinite;
+    padding:3px;
+  }
+  .avatar-ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg);}
+  .avatar-inner{
+    position:absolute;inset:8px;border-radius:50%;
+    background:linear-gradient(155deg,#202024,#151518);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Unbounded';font-weight:800;font-size:34px;
+    letter-spacing:.02em;
+    color:transparent;
+    background-clip:padding-box;
+  }
+  .avatar-inner span{
+    background:linear-gradient(120deg,var(--gold-2),var(--blue-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  h1.name{
+    font-family:'Unbounded';font-weight:900;
+    font-size:clamp(30px,8vw,40px);
+    line-height:1.06;letter-spacing:-.01em;
+    text-transform:uppercase;
+  }
+  h1.name .last{display:block;}
+  h1.name .first{
+    display:block;
+    background:linear-gradient(100deg,var(--gold-2),var(--gold) 45%, var(--blue-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  .tagline{
+    margin-top:14px;font-size:15.5px;color:var(--text-muted);
+    font-weight:500;letter-spacing:.01em;
+  }
+  .tagline b{color:var(--text);font-weight:700;}
+
+  /* ---------- CTA BUTTONS ---------- */
+  .cta-group{display:flex;flex-direction:column;gap:12px;margin:34px 0 8px;}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    height:56px;border-radius:16px;
+    font-family:'Manrope';font-weight:700;font-size:15.5px;
+    text-decoration:none;color:var(--text);
+    border:1px solid var(--border);
+    background:var(--card);
+    transition:transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  .btn svg{width:19px;height:19px;flex-shrink:0;}
+  .btn:active{transform:scale(.97);}
+
+  .btn-primary{
+    border:none;color:#141412;
+    background:linear-gradient(100deg,var(--gold-2),var(--gold));
+    box-shadow:0 8px 24px -8px rgba(217,174,108,0.55);
+  }
+  .btn-primary:hover{box-shadow:0 10px 30px -6px rgba(217,174,108,0.7);transform:translateY(-2px);}
+
+  .btn-outline:hover{
+    border-color:var(--blue);
+    background:var(--card-hover);
+    transform:translateY(-2px);
+  }
+
+  .btn-ig svg{color:var(--gold-2);}
+
+  /* ---------- ABOUT ---------- */
+  .section{margin-top:56px;}
+  .section-head{margin-bottom:22px;}
+  .section-eyebrow{
+    font-family:'Manrope';font-weight:800;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold-2);
+  }
+  .section-title{
+    font-family:'Unbounded';font-weight:700;font-size:21px;margin-top:6px;letter-spacing:-.01em;
+  }
+
+  .pillars{display:flex;flex-direction:column;gap:12px;}
+  .pillar{
+    display:flex;gap:16px;align-items:flex-start;
+    padding:18px;border:1px solid var(--border);border-radius:var(--radius);
+    background:var(--bg-elev);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .pillar:hover{border-color:rgba(217,174,108,0.4);background:var(--card-hover);}
+  .pillar-icon{
+    width:40px;height:40px;flex-shrink:0;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg, rgba(217,174,108,0.16), rgba(76,141,255,0.14));
+    border:1px solid var(--border);
+  }
+  .pillar-icon svg{width:19px;height:19px;color:var(--gold-2);}
+  .pillar h3{font-family:'Manrope';font-weight:800;font-size:15px;margin-bottom:4px;}
+  .pillar p{font-size:13.5px;color:var(--text-muted);line-height:1.5;}
+
+  /* quote cards */
+  .quote-card{position:relative;overflow:hidden;padding:22px 20px 20px 22px;}
+  .quote-card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--gold-2),var(--blue));
+  }
+  .quote-mark{
+    font-family:'Unbounded';font-weight:800;font-size:34px;line-height:1;
+    background:linear-gradient(160deg,var(--gold-2),var(--blue-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    flex-shrink:0;margin-top:-4px;
+  }
+  .quote-text{font-family:'Manrope';font-weight:600;font-size:14.5px;color:var(--text);line-height:1.55;font-style:italic;}
+  .quote-author{display:block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--gold-2);text-transform:uppercase;}
+
+  /* ambient glow orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:-1;opacity:.55;}
+  .orb-1{width:260px;height:260px;background:rgba(217,174,108,0.25);top:-60px;left:-80px;}
+  .orb-2{width:300px;height:300px;background:rgba(76,141,255,0.18);bottom:10%;right:-100px;}
+
+  /* subtle grain texture for premium print-like feel */
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .btn-primary{position:relative;overflow:hidden;}
+  .btn-primary::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,0.5),transparent);
+    transform:translateX(-120%) skewX(-15deg);
+  }
+  .btn-primary:hover::after{transform:translateX(120%) skewX(-15deg);transition:transform .9s ease;}
+
+  /* ---------- FOOTER / SAVE + QR ---------- */
+  .footer{margin-top:60px;text-align:center;}
+
+  .save-btn{
+    width:100%;height:58px;border-radius:16px;border:1px solid var(--border);
+    background:var(--card);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font-family:'Manrope';font-weight:800;font-size:15.5px;color:var(--text);
+    cursor:pointer;transition:transform .18s ease, border-color .18s ease;
+    position:relative;overflow:hidden;
+  }
+  .save-btn::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg, transparent, rgba(76,141,255,0.18), transparent);
+    transform:translateX(-100%);
+  }
+  .save-btn:hover::before{transform:translateX(100%);transition:transform .8s ease;}
+  .save-btn:hover{border-color:var(--blue);}
+  .save-btn:active{transform:scale(.98);}
+  .save-btn svg{width:19px;height:19px;color:var(--blue-2);}
+
+  .qr-wrap{
+    margin:30px auto 0;width:148px;
+    padding:14px;border-radius:18px;
+    background:linear-gradient(160deg,#1E1E24,#151518);
+    border:1px solid var(--border);
+  }
+  .qr-wrap img{width:100%;display:block;border-radius:8px;filter:invert(1) brightness(1.05);}
+  .qr-caption{margin-top:12px;font-size:11.5px;color:var(--text-muted);letter-spacing:.04em;text-transform:uppercase;font-weight:700;}
+
+  .socials{display:flex;justify-content:center;gap:16px;margin-top:34px;}
+  .social-link{
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--border);background:var(--bg-elev);
+    display:flex;align-items:center;justify-content:center;color:var(--text-muted);
+    transition:color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .social-link:hover{color:var(--gold-2);border-color:var(--gold-2);transform:translateY(-2px);}
+  .social-link svg{width:19px;height:19px;}
+
+  .copyright{margin-top:28px;font-size:11.5px;color:#5F5F67;letter-spacing:.02em;}
+  .copyright b{color:var(--text-muted);}
+
+  @media (min-width:520px){
+    .cta-group{flex-direction:row;}
+    .btn{flex:1;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="page">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span> Carte de Vizită Digitală</span>
+
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner"><span>SA</span></div>
+    </div>
+
+    <h1 class="name">
+      <span class="last">SÂRBU</span>
+      <span class="first">ALEXANDRU</span>
+    </h1>
+
+    <p class="tagline">Contact instant. <b>Impresie de durată.</b></p>
+
+    <div class="cta-group">
+      <a class="btn btn-primary" href="tel:0727316319">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Sunați acum
+      </a>
+      <a class="btn btn-outline" href="mailto:alxsarbu29@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M4 4h16v16H4V4z"/><path d="m22 6-10 7L2 6"/></svg>
+        Trimite email
+      </a>
+      <a class="btn btn-outline btn-ig" href="https://instagram.com/alxsam299" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ DESPRE / VIZIUNE ============ -->
+  <section class="section reveal" id="despre">
+    <div class="section-head">
+      <span class="section-eyebrow">Viziune</span>
+      <h2 class="section-title">Trei principii care definesc fiecare colaborare.</h2>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar quote-card">
+        <span class="quote-mark">”</span>
+        <div>
+          <p class="quote-text">Calitatea înseamnă să faci lucrurile bine chiar și atunci când nimeni nu te vede.</p>
+          <span class="quote-author">— Henry Ford</span>
+        </div>
+      </div>
+
+      <div class="pillar quote-card">
+        <span class="quote-mark">”</span>
+        <div>
+          <p class="quote-text">Cel mai bun mod de a începe este să încetezi să vorbești și să începi să acționezi.</p>
+          <span class="quote-author">— Walt Disney</span>
+        </div>
+      </div>
+
+      <div class="pillar quote-card">
+        <span class="quote-mark">”</span>
+        <div>
+          <p class="quote-text">Clienții nemulțumiți sunt cea mai valoroasă sursă de învățare.</p>
+          <span class="quote-author">— Bill Gates</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <section class="section reveal footer">
+    <div class="section-head" style="text-align:left;">
+      <span class="section-eyebrow">Rămânem în contact</span>
+      <h2 class="section-title">Salvează-mă în agendă</h2>
+    </div>
+
+    <button class="save-btn" id="saveContact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Salvează contactul (.vcf)
+    </button>
+
+    <div class="qr-wrap">
+      <img id="qrImg" src="" alt="Cod QR către acest site">
+      <p class="qr-caption">Scanează site-ul</p>
+    </div>
+
+    <div class="socials">
+      <a class="social-link" href="tel:0727316319" aria-label="Sună">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+      <a class="social-link" href="mailto:alxsarbu29@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4V4z"/><path d="m22 6-10 7L2 6"/></svg>
+      </a>
+      <a class="social-link" href="https://instagram.com/alxsam299" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+
+    <p class="copyright"><b>Sârbu Alexandru</b> — © 2026</p>
+  </section>
+
+</div>
+
+<script>
+  // ---- Reveal on scroll ----
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---- QR code pointing to the live page URL ----
+  const currentUrl = window.location.href.split('#')[0];
+  const qrTarget = (currentUrl && currentUrl.startsWith('http')) ? currentUrl : 'https://instagram.com/alxsam299';
+  document.getElementById('qrImg').src =
+    'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=' + encodeURIComponent(qrTarget);
+
+  // ---- vCard (.vcf) generation & download ----
+  document.getElementById('saveContact').addEventListener('click', () => {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Sârbu;Alexandru;;;',
+      'FN:Sârbu Alexandru',
+      'TEL;TYPE=CELL:0727316319',
+      'EMAIL:alxsarbu29@gmail.com',
+      'URL:https://instagram.com/alxsam299',
+      'END:VCARD'
+    ].join('\r\n');
+
+    const blob = new Blob([vcard], {type:'text/vcard;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Sarbu_Alexandru.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1500);
+  });
+</script>
+</body>
+</html>
